@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-pal="peach">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Don't Miss · Data Structures Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <div><h1>Don't Miss</h1><p>this web help you to remind your task with priorites</p>
+    <div class="pal" role="group" aria-label="Colour theme"><button data-pal="peach" style="--c:#ffa8bb" aria-label="Peach theme"></button><button data-pal="mint" style="--c:#8fdcb8" aria-label="Mint theme"></button><button data-pal="lav" style="--c:#c3b1ff" aria-label="Lavender theme"></button><button data-pal="sky" style="--c:#9ad0ff" aria-label="Sky theme"></button></div></div>
+  <div class="crew" id="crew"></div>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b id="sTotal">0</b><span>In list</span></div>
+    <div class="stat"><b id="sPend">0</b><span>In queue</span></div>
+    <div class="stat"><b id="sDone">0</b><span>Done</span></div>
+  </div>
+</div></header>
+
+<main>
+<aside>
+  <div class="card">
+    <h2 id="formTitle">Add task</h2>
+    <form id="f" autocomplete="off">
+      <label for="title">Title</label>
+      <input id="title" required maxlength="60" placeholder="e.g. Submit DS assignment">
+      <label for="desc">Description</label>
+      <textarea id="desc" maxlength="200" placeholder="Extra details"></textarea>
+      <div class="row">
+        <div><label for="pri">Priority</label>
+          <select id="pri"><option value="1">1 · High</option><option value="2" selected>2 · Medium</option><option value="3">3 · Low</option></select></div>
+        <div><label for="due">Due date</label><input id="due" type="date" required></div>
+      </div>
+      <div class="btns">
+        <button class="btn" id="save" type="submit">Add task</button>
+        <button class="btn ghost" id="cancel" type="button" hidden>Cancel</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Operation log</h2>
+    <ul class="log" id="log"></ul>
+  </div>
+</aside>
+
+<section>
+  <div class="card next" id="next"></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-t="all" aria-selected="true">All tasks</button>
+    <button class="tab" role="tab" data-t="ll" aria-selected="false">Linked list</button>
+    <button class="tab" role="tab" data-t="pq" aria-selected="false">Priority queue</button>
+  </div>
+  <div class="card" id="view"></div>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
